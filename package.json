@@ -3,21 +3,30 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
-    "build": "next build --turbopack",
-    "start": "next start"
+    "dev:next": "next dev -p 3000",
+    "dev:elec:build": "tsc -p app/electron -w",
+    "dev:elec:start": "wait-on tcp:3000 && electron ./app/electron/dist-electron/main.js",
+    "dev": "concurrently -k \"npm:dev:next\" \"npm:dev:elec:build\" \"npm:dev:elec:start\"",
+    "build:next": "next build && next export -o dist/renderer",
+    "build:electron": "tsc -p app/electron",
+    "build": "npm run build:next && npm run build:electron"
   },
   "dependencies": {
+    "next": "15.5.2",
     "react": "19.1.0",
-    "react-dom": "19.1.0",
-    "next": "15.5.2"
+    "react-dom": "19.1.0"
   },
   "devDependencies": {
-    "typescript": "^5",
-    "@types/node": "^20",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20.19.11",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@tailwindcss/postcss": "^4",
-    "tailwindcss": "^4"
+    "concurrently": "^9.2.1",
+    "electron": "^37.4.0",
+    "electron-builder": "^26.0.12",
+    "tailwindcss": "^4",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2",
+    "wait-on": "^8.0.4"
   }
 }
